@@ -303,6 +303,9 @@ navigation:
                   - endpoint: GET /v1/deposits/{id}
                   - endpoint: POST /v1/deposits/{id}/reconcile
                   - endpoint: POST /v1/deposits/{id}/unreconcile
+                  - endpoint: POST /v1/simulations/deposits
+                  - endpoint: POST /v1/simulations/deposits/{id}/complete
+                  - endpoint: POST /v1/simulations/deposits/{id}/fail
               - section: Lockboxes
                 contents:
                   - page: Overview
