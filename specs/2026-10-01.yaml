@@ -2577,6 +2577,139 @@ paths:
           $ref: "#/components/responses/PreconditionFailedError"
         "500":
           $ref: "#/components/responses/InternalServerError"
+  /v1/simulations/deposits:
+    post:
+      summary: "Sandbox: Create a Deposit"
+      description: |
+        Simulates money arriving from a source. Creates a `pending` deposit from the source's ACH deposit address.
+
+        Settle it with `POST /v1/simulations/deposits/{id}/complete`, or fail it with `POST /v1/simulations/deposits/{id}/fail`. A simulated deposit has no donations. Create donations with `POST /v1/donations` and link them with `POST /v1/deposits/{id}/reconcile`.
+
+        <Note title="Sandbox Only" icon="fa-light fa-atom-simple">
+        This API is only available in the sandbox environment.
+        </Note>
+      operationId: simulateDeposit
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: The idempotency key for the request. A repeated key returns the same deposit.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - source_id
+                - amount
+              properties:
+                source_id:
+                  type: string
+                  description: The source the money arrives from. The source must have an ACH deposit address.
+                  example: "source_4d1m3t79208snsqb5ej019vhde"
+                amount:
+                  type: integer
+                  format: int64
+                  minimum: 1
+                  description: The deposit amount in cents.
+                  example: 12345
+      responses:
+        "200":
+          description: The deposit was created.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deposit_id:
+                    type: string
+                    description: The ID of the new deposit. Get it with `GET /v1/deposits/{id}`.
+                    example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+  /v1/simulations/deposits/{id}/complete:
+    post:
+      summary: "Sandbox: Complete a Deposit"
+      description: |
+        Simulates the bank settling a `pending` deposit. The deposit moves to `complete`, and its reconciled donations move to `RECEIVED_IN_CHARIOT`.
+
+        <Note title="Sandbox Only" icon="fa-light fa-atom-simple">
+        This API is only available in the sandbox environment.
+        </Note>
+      operationId: simulateDepositCompletion
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: The unique identifier for the deposit. The deposit must be `pending`.
+          required: true
+          schema:
+            type: string
+          example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
+      responses:
+        "200":
+          description: The deposit was completed.
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+  /v1/simulations/deposits/{id}/fail:
+    post:
+      summary: "Sandbox: Fail a Deposit"
+      description: |
+        Simulates a `pending` deposit failing, as when a check bounces. The deposit moves to `failed`, and its reconciled donations move to `CANCELED`.
+
+        <Note title="Sandbox Only" icon="fa-light fa-atom-simple">
+        This API is only available in the sandbox environment.
+        </Note>
+      operationId: simulateDepositFailure
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: The unique identifier for the deposit. The deposit must be `pending`.
+          required: true
+          schema:
+            type: string
+          example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
+      responses:
+        "200":
+          description: The deposit was failed.
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /v1/simulations/disbursements/{id}/complete:
     post:
       summary: "Sandbox: Complete a disbursement"
