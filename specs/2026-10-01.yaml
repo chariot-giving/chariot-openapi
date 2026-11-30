@@ -9315,14 +9315,15 @@ components:
                 type: integer
                 format: int64
                 description: |-
-                  The total amount of the donation in minor units of the currency. Must be non-negative.
-                  For dollars, for example, this is cents.
+                  The total amount of the donation in minor units of the currency.
+                  For dollars, for example, this is cents. A return or reversal has a negative amount.
                 example: 10000
               amount_fee:
                 type: integer
                 format: int64
                 description: |-
                   The amount of the fee that was deducted from the donation in minor units of the currency.
+                  If `amount_gross` is negative, `amount_fee` must be zero or negative. Otherwise it must be zero or positive.
                   `amount_net` is always `amount_gross` minus `amount_fee`, so you can't set it.
                 example: 0
               individual_gift_amount:
@@ -9498,14 +9499,15 @@ components:
                 type: integer
                 format: int64
                 description: |-
-                  The total amount of the donation in minor units of the currency. Must be non-negative.
-                  For dollars, for example, this is cents.
+                  The total amount of the donation in minor units of the currency.
+                  For dollars, for example, this is cents. A return or reversal has a negative amount.
                 example: 10000
               amount_fee:
                 type: integer
                 format: int64
                 description: |-
                   The amount of the fee that was deducted from the donation in minor units of the currency.
+                  If `amount_gross` is negative, `amount_fee` must be zero or negative. Otherwise it must be zero or positive.
                   `amount_net` is always `amount_gross` minus `amount_fee`, so you can't set it.
                 example: 0
               currency:
