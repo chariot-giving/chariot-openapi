@@ -2581,7 +2581,7 @@ paths:
     post:
       summary: "Sandbox: Create a Deposit"
       description: |
-        Simulates money arriving from a source. Creates a `pending` deposit from the source's ACH deposit address.
+        Simulates money arriving from a source. Creates a `pending` deposit from the source's ACH deposit address and returns it.
 
         Settle it with `POST /v1/simulations/deposits/{id}/complete`, or fail it with `POST /v1/simulations/deposits/{id}/fail`. A simulated deposit has no donations. Create donations with `POST /v1/donations` and link them with `POST /v1/deposits/{id}/reconcile`.
 
@@ -2621,17 +2621,15 @@ paths:
                   description: The deposit amount in cents.
                   example: 12345
       responses:
-        "200":
+        "201":
           description: The deposit was created.
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  deposit_id:
-                    type: string
-                    description: The ID of the new deposit. Get it with `GET /v1/deposits/{id}`.
-                    example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
+                $ref: "#/components/schemas/Deposit"
         "400":
           $ref: "#/components/responses/BadRequestError"
         "401":
@@ -2664,7 +2662,11 @@ paths:
           example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
       responses:
         "200":
-          description: The deposit was completed.
+          description: The completed deposit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deposit"
         "400":
           $ref: "#/components/responses/BadRequestError"
         "401":
@@ -2699,7 +2701,11 @@ paths:
           example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
       responses:
         "200":
-          description: The deposit was failed.
+          description: The failed deposit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deposit"
         "400":
           $ref: "#/components/responses/BadRequestError"
         "401":
