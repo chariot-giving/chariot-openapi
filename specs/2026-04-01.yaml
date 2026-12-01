@@ -3247,9 +3247,9 @@ paths:
     post:
       summary: Create a Mail Item
       description: |-
-        Create a mail item from a scanned PDF. Upload the PDF with [Upload a File](/api/files/upload) using purpose `inbound_mail_item` first.
+        Create a mail item from a scanned PDF. Use [Upload a File](/api/files/upload) with purpose `inbound_mail_item`, then pass the returned file ID to this endpoint.
 
-        Chariot reads the scan to determine whether it contains a check. If it does, Chariot deposits the check and records any Donations it finds.
+        If Chariot finds a check in the scan, it deposits the check and records any donations it finds on the check. If the scan contains no check, Chariot keeps the mail item without making a deposit.
       operationId: createMailItem
       tags:
         - mailItems
@@ -3258,7 +3258,7 @@ paths:
       parameters:
         - name: Idempotency-Key
           in: header
-          description: A unique key for this mail item. Retrying a request with the same key returns the same mail item.
+          description: A required key that returns the same mail item when you retry the request with the same key.
           required: true
           schema:
             type: string
@@ -3273,7 +3273,7 @@ paths:
               properties:
                 file_id:
                   type: string
-                  description: The `id` of the uploaded File. It must be a PDF.
+                  description: The ID of the PDF uploaded with purpose `inbound_mail_item`.
                   example: "file_01j8rs605a4gctmbm58d87mvsj"
       responses:
         "201":
