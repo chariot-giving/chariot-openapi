@@ -5514,7 +5514,6 @@ components:
           channel: "INTEGRATED"
           web_location_url: "https://givebutter.com/example-nonprofit"
           dafpay_tracking_id: "L9E182VBGP"
-          identifier: "L9E182VBGP"
           form: "Givebutter"
           metadata:
             campaign_id: "spring-appeal"
@@ -6135,7 +6134,7 @@ components:
         sponsor_grant_id:
           type: string
           deprecated: true
-          description: Deprecated. Use `initiation.identifier`.
+          description: Deprecated.
           example: "93492947-7894-4663-a944-f2469d0027ca"
         organization_name:
           type: string
@@ -6271,12 +6270,6 @@ components:
           type: string
           description: The form where the donor initiated the donation.
           example: "DAF day"
-        identifier:
-          type: string
-          description: |-
-            The initiating platform's own identifier for the donation. Use it to reconcile the
-            donation against records in the platform's system.
-          example: "L9E182VBGP"
         metadata:
           type: object
           description: Additional key-value pairs the platform captured when the donation was initiated.
@@ -7862,12 +7855,6 @@ components:
           type: string
           description: The form where the donor initiated the donation.
           example: "DAF day"
-        identifier:
-          type: string
-          description: |-
-            The initiating platform's own identifier for the donation. Use it to reconcile the
-            donation against records in the platform's system.
-          example: "L9E182VBGP"
         metadata:
           type: object
           description: Additional key-value pairs the platform captured when the donation was initiated.
