@@ -4540,6 +4540,18 @@ components:
             a second scan appears after an admin requests a rescan of the physical mail.
           items:
             $ref: "#/components/schemas/MailItemScan"
+        donation_ids:
+          type: array
+          description: The `donation_` IDs recorded from the mail item, oldest first, which you can fetch through the Donations API. The array is empty until Chariot finishes processing the mail item.
+          items:
+            type: string
+          example: ["donation_01j8rs605a4gctmbm58d87mvsj"]
+        deposit_ids:
+          type: array
+          description: The `deposit_` IDs for checks Chariot deposited from the mail item, oldest first, usually with zero or one entry. The array is empty at creation or if the mail item has no check, and a rescan after a failed deposit adds another entry.
+          items:
+            type: string
+          example: ["deposit_01j8rs605a4gctmbm58d87mvsj"]
         created_at:
           type: string
           format: date-time
