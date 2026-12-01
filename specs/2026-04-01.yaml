@@ -4631,6 +4631,12 @@ components:
             An informational note from the donor to the nonprofit about the donation.
             This may contain a message or other useful information that the donor wants to share with the nonprofit.
           example: "Please dedicate in memory of grandma"
+        effective_date:
+          type: string
+          format: date-time
+          description: |-
+            The date of the donation, as reported by the source. Expressed in RFC 3339 format.
+          example: "2026-09-25T00:00:00Z"
         attribution:
           description: |-
             A subhash containing information about how the donation is attributed.
