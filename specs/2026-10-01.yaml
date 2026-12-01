@@ -2577,6 +2577,145 @@ paths:
           $ref: "#/components/responses/PreconditionFailedError"
         "500":
           $ref: "#/components/responses/InternalServerError"
+  /v1/simulations/deposits:
+    post:
+      summary: "Sandbox: Create a Deposit"
+      description: |
+        Simulates money arriving from a source. Creates a `pending` deposit from the source's ACH deposit address and returns it.
+
+        Settle it with `POST /v1/simulations/deposits/{id}/complete`, or fail it with `POST /v1/simulations/deposits/{id}/fail`. A simulated deposit has no donations. Create donations with `POST /v1/donations` and link them with `POST /v1/deposits/{id}/reconcile`.
+
+        <Note title="Sandbox Only" icon="fa-light fa-atom-simple">
+        This API is only available in the sandbox environment.
+        </Note>
+      operationId: simulateDeposit
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: The idempotency key for the request. A repeated key returns the same deposit.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - source_id
+                - amount
+              properties:
+                source_id:
+                  type: string
+                  description: The source the money arrives from. The source must have an ACH deposit address.
+                  example: "source_4d1m3t79208snsqb5ej019vhde"
+                amount:
+                  type: integer
+                  format: int64
+                  minimum: 1
+                  description: The deposit amount in cents.
+                  example: 12345
+      responses:
+        "201":
+          description: The deposit was created.
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deposit"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+  /v1/simulations/deposits/{id}/complete:
+    post:
+      summary: "Sandbox: Complete a Deposit"
+      description: |
+        Simulates the bank settling a `pending` deposit. The deposit moves to `complete`, and its reconciled donations move to `RECEIVED_IN_CHARIOT`.
+
+        <Note title="Sandbox Only" icon="fa-light fa-atom-simple">
+        This API is only available in the sandbox environment.
+        </Note>
+      operationId: simulateDepositCompletion
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: The unique identifier for the deposit. The deposit must be `pending`.
+          required: true
+          schema:
+            type: string
+          example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
+      responses:
+        "200":
+          description: The completed deposit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deposit"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+  /v1/simulations/deposits/{id}/fail:
+    post:
+      summary: "Sandbox: Fail a Deposit"
+      description: |
+        Simulates a `pending` deposit failing, as when a check bounces. The deposit moves to `failed`, and its reconciled donations move to `CANCELED`.
+
+        <Note title="Sandbox Only" icon="fa-light fa-atom-simple">
+        This API is only available in the sandbox environment.
+        </Note>
+      operationId: simulateDepositFailure
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: The unique identifier for the deposit. The deposit must be `pending`.
+          required: true
+          schema:
+            type: string
+          example: "deposit_01m8py6wyaw4eda0ra3y0pazvq"
+      responses:
+        "200":
+          description: The failed deposit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deposit"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /v1/simulations/disbursements/{id}/complete:
     post:
       summary: "Sandbox: Complete a disbursement"
@@ -3395,6 +3534,59 @@ paths:
           $ref: "#/components/responses/ForbiddenError"
         "500":
           $ref: "#/components/responses/InternalServerError"
+    post:
+      summary: Create a Mail Item
+      description: |-
+        Create a mail item from a scanned PDF. Use [Upload a File](/api/files/upload) with purpose `inbound_mail_item`, then pass the returned file ID to this endpoint.
+
+        Chariot records any donations it finds anywhere in the mail item, including on a check, in a grant letter, or in a donor’s handwritten note. If the mail item contains a check, Chariot also deposits it.
+      operationId: createMailItem
+      tags:
+        - mailItems
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: A required key that returns the same mail item when you retry the request with the same key.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - file_id
+              properties:
+                file_id:
+                  type: string
+                  description: The ID of the PDF uploaded with purpose `inbound_mail_item`.
+                  example: "file_01j8rs605a4gctmbm58d87mvsj"
+      responses:
+        "201":
+          description: The mail item was created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            Location:
+              $ref: "#/components/headers/Location"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailItem"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /v1/mail_items/{id}:
     get:
       summary: Get a Mail Item
@@ -3627,6 +3819,23 @@ paths:
         - name: created_at.before
           in: query
           description: Return donations created before the given date and time.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: updated_at.after
+          in: query
+          description: |-
+            Return donations updated after the given date and time. Assigning or removing a property on a donation counts as an update.
+
+            To sync changes, start each request a few minutes before the end of your previous window, and skip donations you have already processed.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: updated_at.before
+          in: query
+          description: Return donations updated before the given date and time.
           required: false
           schema:
             type: string
@@ -5078,9 +5287,8 @@ components:
         and zero or more Deposits, and carries the scanned artifacts (envelopes, checks, accompanying
         paperwork) associated with the receipt.
 
-        Mail Items are created by Chariot when a lockbox provider uploads a batch of scanned mail.
-        They are not created via the public API — to bring donation data and money in directly,
-        use the Donations and Deposits APIs.
+        Mail Items are created when a lockbox provider uploads scanned mail, or with
+        [Create a Mail Item](/api/mail-items/create).
       example:
         id: "mail_01j8rs605a4gctmbm58d87mvsj"
         lockbox_id: "lockbox_01j8rs605a4gctmbm58d87mvsj"
@@ -5358,7 +5566,6 @@ components:
           channel: "INTEGRATED"
           web_location_url: "https://givebutter.com/example-nonprofit"
           dafpay_tracking_id: "L9E182VBGP"
-          identifier: "L9E182VBGP"
           form: "Givebutter"
           metadata:
             campaign_id: "spring-appeal"
@@ -5979,7 +6186,7 @@ components:
         sponsor_grant_id:
           type: string
           deprecated: true
-          description: Deprecated. Use `initiation.identifier`.
+          description: Deprecated.
           example: "93492947-7894-4663-a944-f2469d0027ca"
         organization_name:
           type: string
@@ -6115,12 +6322,6 @@ components:
           type: string
           description: The form where the donor initiated the donation.
           example: "DAF day"
-        identifier:
-          type: string
-          description: |-
-            The initiating platform's own identifier for the donation. Use it to reconcile the
-            donation against records in the platform's system.
-          example: "L9E182VBGP"
         metadata:
           type: object
           description: Additional key-value pairs the platform captured when the donation was initiated.
@@ -7706,12 +7907,6 @@ components:
           type: string
           description: The form where the donor initiated the donation.
           example: "DAF day"
-        identifier:
-          type: string
-          description: |-
-            The initiating platform's own identifier for the donation. Use it to reconcile the
-            donation against records in the platform's system.
-          example: "L9E182VBGP"
         metadata:
           type: object
           description: Additional key-value pairs the platform captured when the donation was initiated.
@@ -9300,14 +9495,15 @@ components:
                 type: integer
                 format: int64
                 description: |-
-                  The total amount of the donation in minor units of the currency. Must be non-negative.
-                  For dollars, for example, this is cents.
+                  The total amount of the donation in minor units of the currency.
+                  For dollars, for example, this is cents. A return or reversal has a negative amount.
                 example: 10000
               amount_fee:
                 type: integer
                 format: int64
                 description: |-
                   The amount of the fee that was deducted from the donation in minor units of the currency.
+                  If `amount_gross` is negative, `amount_fee` must be zero or negative. Otherwise it must be zero or positive.
                   `amount_net` is always `amount_gross` minus `amount_fee`, so you can't set it.
                 example: 0
               individual_gift_amount:
@@ -9483,14 +9679,15 @@ components:
                 type: integer
                 format: int64
                 description: |-
-                  The total amount of the donation in minor units of the currency. Must be non-negative.
-                  For dollars, for example, this is cents.
+                  The total amount of the donation in minor units of the currency.
+                  For dollars, for example, this is cents. A return or reversal has a negative amount.
                 example: 10000
               amount_fee:
                 type: integer
                 format: int64
                 description: |-
                   The amount of the fee that was deducted from the donation in minor units of the currency.
+                  If `amount_gross` is negative, `amount_fee` must be zero or negative. Otherwise it must be zero or positive.
                   `amount_net` is always `amount_gross` minus `amount_fee`, so you can't set it.
                 example: 0
               currency:
