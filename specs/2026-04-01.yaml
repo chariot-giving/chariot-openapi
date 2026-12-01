@@ -3248,11 +3248,20 @@ paths:
       summary: Create a Mail Item
       description: |-
         Create a mail item from a scanned PDF. Upload the PDF with [Upload a File](/api/files/upload) using purpose `inbound_mail_item` first.
+
+        Chariot reads the scan to determine whether it contains a check. If it does, Chariot deposits the check and records any Donations it finds.
       operationId: createMailItem
       tags:
         - mailItems
       security:
         - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: A unique key for this mail item. Retrying a request with the same key returns the same mail item.
+          required: true
+          schema:
+            type: string
       requestBody:
         required: true
         content:
@@ -3260,34 +3269,24 @@ paths:
             schema:
               type: object
               required:
-                - asset_id
-                - idempotency_key
+                - file_id
               properties:
-                asset_id:
+                file_id:
                   type: string
                   description: The `id` of the uploaded File. It must be a PDF.
                   example: "file_01j8rs605a4gctmbm58d87mvsj"
-                idempotency_key:
-                  type: string
-                  description: A unique key for this mail item. A request that repeats a key returns `409 Conflict`.
-                  example: "scan-2026-12-01-0001"
       responses:
-        "200":
+        "201":
           description: The mail item was created.
           headers:
             X-Request-Id:
               $ref: "#/components/headers/X-Request-Id"
+            Location:
+              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - id
-                properties:
-                  id:
-                    type: string
-                    description: The unique identifier for the mail item. Use [Get a Mail Item](/api/mail-items/get) to follow its status.
-                    example: "mail_01j8rs605a4gctmbm58d87mvsj"
+                $ref: "#/components/schemas/MailItem"
         "400":
           $ref: "#/components/responses/BadRequestError"
         "401":
