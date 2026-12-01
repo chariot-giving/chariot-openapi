@@ -3244,6 +3244,60 @@ paths:
           $ref: "#/components/responses/ForbiddenError"
         "500":
           $ref: "#/components/responses/InternalServerError"
+    post:
+      summary: Create a Mail Item
+      description: |-
+        Create a mail item from a scanned PDF. Upload the PDF with [Upload a File](/api/files/upload) using purpose `inbound_mail_item` first.
+      operationId: createMailItem
+      tags:
+        - mailItems
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - asset_id
+                - idempotency_key
+              properties:
+                asset_id:
+                  type: string
+                  description: The `id` of the uploaded File. It must be a PDF.
+                  example: "file_01j8rs605a4gctmbm58d87mvsj"
+                idempotency_key:
+                  type: string
+                  description: A unique key for this mail item. A request that repeats a key returns `409 Conflict`.
+                  example: "scan-2026-12-01-0001"
+      responses:
+        "200":
+          description: The mail item was created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string
+                    description: The unique identifier for the mail item. Use [Get a Mail Item](/api/mail-items/get) to follow its status.
+                    example: "mail_01j8rs605a4gctmbm58d87mvsj"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /v1/mail_items/{id}:
     get:
       summary: Get a Mail Item
@@ -4454,9 +4508,8 @@ components:
         and zero or one Deposit, and carries the scanned artifacts (envelopes, checks, accompanying
         paperwork) associated with the receipt.
 
-        Mail Items are created by Chariot when a lockbox provider uploads a batch of scanned mail.
-        They are not created via the public API — to bring donation data and money in directly,
-        use the Donations and Deposits APIs.
+        Mail Items are created when a lockbox provider uploads scanned mail, or with
+        [Create a Mail Item](/api/mail-items/create).
       required:
         - id
         - status
