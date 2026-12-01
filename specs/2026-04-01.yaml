@@ -3249,7 +3249,7 @@ paths:
       description: |-
         Create a mail item from a scanned PDF. Use [Upload a File](/api/files/upload) with purpose `inbound_mail_item`, then pass the returned file ID to this endpoint.
 
-        If Chariot finds a check in the scan, it deposits the check and records any donations it finds on the check. If the scan contains no check, Chariot keeps the mail item without making a deposit.
+        Chariot records any donations it finds anywhere in the mail item, including on a check, in a grant letter, or in a donor’s handwritten note. If the mail item contains a check, Chariot also deposits it.
       operationId: createMailItem
       tags:
         - mailItems
