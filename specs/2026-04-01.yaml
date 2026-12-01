@@ -3244,6 +3244,59 @@ paths:
           $ref: "#/components/responses/ForbiddenError"
         "500":
           $ref: "#/components/responses/InternalServerError"
+    post:
+      summary: Create a Mail Item
+      description: |-
+        Create a mail item from a scanned PDF. Use [Upload a File](/api/files/upload) with purpose `inbound_mail_item`, then pass the returned file ID to this endpoint.
+
+        Chariot records any donations it finds anywhere in the mail item, including on a check, in a grant letter, or in a donor’s handwritten note. If the mail item contains a check, Chariot also deposits it.
+      operationId: createMailItem
+      tags:
+        - mailItems
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: A required key that returns the same mail item when you retry the request with the same key.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - file_id
+              properties:
+                file_id:
+                  type: string
+                  description: The ID of the PDF uploaded with purpose `inbound_mail_item`.
+                  example: "file_01j8rs605a4gctmbm58d87mvsj"
+      responses:
+        "201":
+          description: The mail item was created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            Location:
+              $ref: "#/components/headers/Location"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailItem"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /v1/mail_items/{id}:
     get:
       summary: Get a Mail Item
@@ -3329,6 +3382,23 @@ paths:
         - name: created_at.before
           in: query
           description: Return donations created before the given date and time.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: updated_at.after
+          in: query
+          description: |-
+            Return donations updated after the given date and time. Assigning or removing a property on a donation counts as an update.
+
+            To sync changes, start each request a few minutes before the end of your previous window, and skip donations you have already processed.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: updated_at.before
+          in: query
+          description: Return donations updated before the given date and time.
           required: false
           schema:
             type: string
@@ -4437,9 +4507,8 @@ components:
         and zero or one Deposit, and carries the scanned artifacts (envelopes, checks, accompanying
         paperwork) associated with the receipt.
 
-        Mail Items are created by Chariot when a lockbox provider uploads a batch of scanned mail.
-        They are not created via the public API — to bring donation data and money in directly,
-        use the Donations and Deposits APIs.
+        Mail Items are created when a lockbox provider uploads scanned mail, or with
+        [Create a Mail Item](/api/mail-items/create).
       required:
         - id
         - status
@@ -4471,6 +4540,18 @@ components:
             a second scan appears after an admin requests a rescan of the physical mail.
           items:
             $ref: "#/components/schemas/MailItemScan"
+        donation_ids:
+          type: array
+          description: The `donation_` IDs recorded from the mail item, oldest first, which you can fetch through the Donations API. The array is empty until Chariot finishes processing the mail item.
+          items:
+            type: string
+          example: ["donation_01j8rs605a4gctmbm58d87mvsj"]
+        deposit_ids:
+          type: array
+          description: The `deposit_` IDs for checks Chariot deposited from the mail item, oldest first, usually with zero or one entry. The array is empty at creation or if the mail item has no check, and a rescan after a failed deposit adds another entry.
+          items:
+            type: string
+          example: ["deposit_01j8rs605a4gctmbm58d87mvsj"]
         created_at:
           type: string
           format: date-time
@@ -4614,6 +4695,12 @@ components:
             An informational note from the donor to the nonprofit about the donation.
             This may contain a message or other useful information that the donor wants to share with the nonprofit.
           example: "Please dedicate in memory of grandma"
+        effective_date:
+          type: string
+          format: date-time
+          description: |-
+            The date of the donation, as reported by the source. Expressed in RFC 3339 format.
+          example: "2026-09-25T00:00:00Z"
         attribution:
           description: |-
             A subhash containing information about how the donation is attributed.
@@ -7596,6 +7683,8 @@ components:
         - "donation.updated"
         - "deposit.created"
         - "deposit.updated"
+        - "mail_item.created"
+        - "mail_item.updated"
         - "verification_request.created"
         - "verification_request.updated"
         - "connection.revoked"
