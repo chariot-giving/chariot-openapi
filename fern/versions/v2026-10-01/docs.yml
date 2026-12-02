@@ -301,6 +301,7 @@ navigation:
                     path: ./pages/api/deposits/object.mdx
                   - endpoint: GET /v1/deposits
                   - endpoint: GET /v1/deposits/{id}
+                  - endpoint: PATCH /v1/deposits/{id}
                   - endpoint: POST /v1/deposits/{id}/reconcile
                   - endpoint: POST /v1/deposits/{id}/unreconcile
                   - endpoint: POST /v1/simulations/deposits
