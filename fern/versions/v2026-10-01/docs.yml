@@ -324,6 +324,7 @@ navigation:
                   - page: The Mail Item object
                     slug: object
                     path: ./pages/api/mail_items/object.mdx
+                  - endpoint: POST /v1/mail_items
                   - endpoint: GET /v1/mail_items
                   - endpoint: GET /v1/mail_items/{id}
           - section: Lockbox Providers
