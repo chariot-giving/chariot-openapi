@@ -6261,7 +6261,10 @@ components:
           example: "1001"
         check_memo:
           type: string
-          description: The memo line on the check, whether received in Chariot or outside Chariot.
+          description: |-
+            The memo line on the check. The donation returns the memo only after it is deposited
+            in Chariot or marked as received outside Chariot. A memo set earlier is stored and
+            returned with the settlement.
           example: "Youth programs"
     DonationSettlementInput:
       type: object
@@ -6284,7 +6287,8 @@ components:
           type: string
           description: |-
             The memo line on the check. It can be set under any payment status, including in a
-            batch create with a deposit ID when it is the only settlement field provided.
+            batch create with a deposit ID when the memo is the only settlement field provided.
+            Maximum length: 255 characters.
           example: "Youth programs"
     DonationInitiation:
       type: object
