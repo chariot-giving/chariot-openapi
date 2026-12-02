@@ -4286,6 +4286,53 @@ paths:
           $ref: "#/components/responses/NotFoundError"
         "500":
           $ref: "#/components/responses/InternalServerError"
+    patch:
+      summary: Update a Deposit
+      description: |-
+        Update the [Source](/api-reference/sources) that sent a deposit. The
+        source must already exist. You can't clear a deposit's source.
+
+        Changing the `source_id` of a deposit that has donations reconciled to it
+        returns `400`. Unreconcile the deposit first, then reconcile it again after
+        the update.
+      operationId: updateDeposit
+      tags:
+        - deposits
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: The unique identifier for the deposit
+          required: true
+          schema:
+            type: string
+          example: "deposit_01j8rs605a4gctmbm58d87mvsj"
+        - name: Idempotency-Key
+          in: header
+          description: The idempotency key for the request.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/UpdateDepositRequest"
+      responses:
+        "200":
+          description: The deposit was updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deposit"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/AuthenticationError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /v1/files:
     get:
       summary: List Files
@@ -9466,6 +9513,26 @@ components:
                   last_name: "Johnson"
                 - ein: "530196605"
                   email: "ap@worldwildlife.org"
+    UpdateDepositRequest:
+      description: |-
+        The request to update an existing deposit.
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - source_id
+            properties:
+              source_id:
+                type: string
+                description: |-
+                  The identifier of the [Source](/api-reference/sources) that sent this deposit.
+                  The source must already exist. It can't be changed while the deposit has
+                  donations reconciled to it.
+                example: "source_01m12tn300eh20gdqscje7s5jw"
+            example:
+              source_id: "source_01m12tn300eh20gdqscje7s5jw"
     UpdateDonationRequest:
       description: |-
         The request to update fields on an existing donation.
