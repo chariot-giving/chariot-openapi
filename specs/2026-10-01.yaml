@@ -6259,10 +6259,15 @@ components:
             The check number, when the funds arrived by check, whether received in Chariot or
             outside Chariot.
           example: "1001"
+        check_memo:
+          type: string
+          description: The memo line on the check, whether received in Chariot or outside Chariot.
+          example: "Youth programs"
     DonationSettlementInput:
       type: object
       description: |-
-        Only valid with a `payment_status` of `RECEIVED_OUTSIDE_CHARIOT`.
+        `received_at` and `check_number` can only be set when `payment_status` is
+        `RECEIVED_OUTSIDE_CHARIOT`. `check_memo` can be set under any payment status.
       properties:
         received_at:
           type: string
@@ -6275,6 +6280,12 @@ components:
           type: string
           description: "The check number, when the funds arrived by check. Maximum length: 255 characters."
           example: "1001"
+        check_memo:
+          type: string
+          description: |-
+            The memo line on the check. It can be set under any payment status, including in a
+            batch create with a deposit ID when it is the only settlement field provided.
+          example: "Youth programs"
     DonationInitiation:
       type: object
       description: |-
