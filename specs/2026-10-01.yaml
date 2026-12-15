@@ -4290,11 +4290,10 @@ paths:
       summary: Update a Deposit
       description: |-
         Update the [Source](/api-reference/sources) that sent a deposit. The
-        source must already exist. You can't clear a deposit's source.
+        source must already exist. A deposit's source can't be cleared.
 
-        Changing the `source_id` of a deposit that has donations reconciled to it
-        returns `400`. Unreconcile the deposit first, then reconcile it again after
-        the update.
+        Changing a deposit's `source_id` also moves the donations reconciled to it
+        to the new source. Each moved donation sends a `donation.updated` webhook.
       operationId: updateDeposit
       tags:
         - deposits
