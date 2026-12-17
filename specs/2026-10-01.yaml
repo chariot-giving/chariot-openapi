@@ -2270,7 +2270,7 @@ paths:
           example: "org_01jpjenf5q6cawy43yxfcrxhct"
         - name: page_limit
           in: query
-          description: Limit the size of the list that is returned. The default (and maximum) is 100 objects.
+          description: Limit the size of the list that is returned. The default is 50 and the maximum is 500 objects.
           required: false
           schema:
             type: integer
@@ -2300,6 +2300,29 @@ paths:
           schema:
             type: string
             example: "8e91b2f3-d7c4-4a59-9a91-72a40b1f2c3d"
+        - name: status.in
+          in: query
+          description: |-
+            Filter disbursements to only those in any of the given statuses.
+            For GET requests, encode this as a comma-delimited string,
+            such as `?status.in=pending_approval,awaiting_balance`.
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              $ref: "#/components/schemas/DisbursementStatus"
+          example:
+            - "pending_approval"
+            - "awaiting_balance"
+        - name: program_id
+          in: query
+          description: Filter the disbursements to a single program.
+          required: false
+          schema:
+            type: string
+          example: "program_01jpjenf5q6cawy43yxfcrxhct"
       responses:
         "200":
           $ref: "#/components/responses/ListDisbursementsResponse"
