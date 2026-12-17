@@ -2338,15 +2338,15 @@ paths:
           schema:
             type: string
             example: "8e91b2f3-d7c4-4a59-9a91-72a40b1f2c3d"
-        - name: statuses
+        - name: status.in
           in: query
           description: |-
-            Filter to disbursements in any of the given statuses.
-            Repeat the parameter once for each status, such as `?statuses=pending_approval&statuses=awaiting_balance`.
-            A comma-delimited value is rejected with a `400`.
+            Filter disbursements to only those in any of the given statuses.
+            For GET requests, encode this as a comma-delimited string,
+            such as `?status.in=pending_approval,awaiting_balance`.
           required: false
           style: form
-          explode: true
+          explode: false
           schema:
             type: array
             items:
