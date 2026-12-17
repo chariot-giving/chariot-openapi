@@ -199,8 +199,6 @@ navigation:
               - programs
               - financialAccounts:
                   title: Financial Accounts
-              - outboundTransfers:
-                  title: Outbound Transfers
               - events
               - eventSubscriptions:
                   title: Event Subscriptions
