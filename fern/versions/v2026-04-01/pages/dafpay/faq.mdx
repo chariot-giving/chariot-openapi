@@ -24,8 +24,12 @@ Yes. The Connect ID initializes the component. The API key must remain on your s
 Nonprofits create their own sandbox and production keys in the Chariot dashboard. Fundraising platforms request keys from Chariot.
 </Accordion>
 
-<Accordion title="**Does the nonprofit need a Chariot account?**">
-Yes. A nonprofit needs a Chariot account before you can create its Connect. Send nonprofits that do not have one to your co-branded Chariot onboarding link.
+<Accordion title="**Do nonprofits need a Chariot Deposit Account to use DAFpay on our platform?**">
+Yes. Before enabling DAFpay for an organization, your platform must confirm that the organization has claimed its Chariot Deposit Account.
+
+Check that [Search Organizations](/api/organizations/search) returns `daf_eligible: true` and [Get Organization](/api/organizations/get) returns `claimed: true`.
+
+If `claimed` is `false`, include your co-branded Chariot onboarding link in your DAFpay setup form for nonprofits that haven’t signed up. Nonprofits that have already signed up may still be waiting for Chariot to verify them. Check `claimed` again after verification.
 </Accordion>
 
 </AccordionGroup>
