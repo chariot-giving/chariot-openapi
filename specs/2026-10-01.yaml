@@ -9544,8 +9544,8 @@ components:
                 type: string
                 description: |-
                   The identifier of the [Source](/api-reference/sources) that sent this deposit.
-                  The source must already exist. It can't be changed while the deposit has
-                  donations reconciled to it. Required unless `clear_fields` names `source_id`.
+                  The source must already exist. Donations reconciled to the deposit move to
+                  the new source. Required unless `clear_fields` names `source_id`.
                 example: "source_01m12tn300eh20gdqscje7s5jw"
             example:
               source_id: "source_01m12tn300eh20gdqscje7s5jw"
