@@ -4313,10 +4313,16 @@ paths:
       summary: Update a Deposit
       description: |-
         Update the [Source](/api-reference/sources) that sent a deposit. The
-        source must already exist. A deposit's source can't be cleared.
+        source must already exist.
+
+        Set `source_id` to move the deposit to a source. Name `source_id` in
+        `clear_fields` to remove the deposit's source. Send one or the other, not
+        both.
 
         Changing a deposit's `source_id` also moves the donations reconciled to it
         to the new source. Each moved donation sends a `donation.updated` webhook.
+        When you remove the deposit's source, its reconciled donations lose their
+        source too.
       operationId: updateDeposit
       tags:
         - deposits
@@ -9521,15 +9527,25 @@ components:
         application/json:
           schema:
             type: object
-            required:
-              - source_id
             properties:
+              clear_fields:
+                type: array
+                description: |-
+                  Field paths to null. The only path you can clear is `source_id`, which removes
+                  the deposit's source. Other paths are rejected. You can't send `clear_fields`
+                  and `source_id` in the same request.
+                items:
+                  type: string
+                  enum:
+                    - source_id
+                example:
+                  - "source_id"
               source_id:
                 type: string
                 description: |-
                   The identifier of the [Source](/api-reference/sources) that sent this deposit.
-                  The source must already exist. It can't be changed while the deposit has
-                  donations reconciled to it.
+                  The source must already exist. Donations reconciled to the deposit move to
+                  the new source. Required unless `clear_fields` names `source_id`.
                 example: "source_01m12tn300eh20gdqscje7s5jw"
             example:
               source_id: "source_01m12tn300eh20gdqscje7s5jw"
