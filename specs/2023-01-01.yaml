@@ -168,7 +168,7 @@ paths:
       description: |-
         Get an existing connect or create a new connect for an existing nonprofit organization.
 
-        The returned Connect can be used to integrate the client-side Chariot Connect component using the `id` property (CID) and also query for data generated from the Chariot Connect instance from the Chariot API using the `x-chariot-api-key` header parameter.
+        The returned Connect can be used to integrate the client-side Chariot Connect component using the `id` property (CID).
 
         <Note>
         Only one Connect object can be created per Nonprofit.
@@ -285,7 +285,9 @@ paths:
     get:
       summary: List Grants
       description: |-
-        Returns a list of all grants for a given Connect. This API allows for paginating over many results.
+        Returns a list of grants. This API allows for paginating over many results.
+
+        The `x-chariot-api-key` header is no longer required. The API ignores it.
       operationId: list-grants
       tags:
         - Grants
@@ -293,13 +295,6 @@ paths:
         - auth0:
             - "read:grants"
       parameters:
-        - name: x-chariot-api-key
-          in: header
-          description: the `apiKey` of the Connect object
-          schema:
-            type: string
-          required: true
-          example: "live_xJd0lUrvpDkzeGBWZbuI2wbvEdM"
         - name: pageLimit
           in: query
           description: the number of results to return; defaults to 10, max is 100
@@ -473,7 +468,9 @@ paths:
     get:
       summary: List Recurring Grants
       description: |-
-        Returns a list of all recurring grants for a given Connect. This API allows for paginating over many results.
+        Returns a list of recurring grants. This API allows for paginating over many results.
+
+        The `x-chariot-api-key` header is no longer required. The API ignores it.
       operationId: list-recurring-grants
       tags:
         - recurring_grants
@@ -481,13 +478,6 @@ paths:
         - auth0:
             - "read:recurring_grants"
       parameters:
-        - name: x-chariot-api-key
-          in: header
-          description: the `apiKey` of the Connect object
-          schema:
-            type: string
-          required: true
-          example: "live_xJd0lUrvpDkzeGBWZbuI2wbvEdM"
         - name: pageLimit
           in: query
           description: the number of results to return; defaults to 10, max is 100
@@ -614,7 +604,9 @@ paths:
     get:
       summary: List Unintegrated Grants
       description: |-
-        Returns a list of all unintegrated grants for a given Connect. This API allows for paginating over many results.
+        Returns a list of unintegrated grants. This API allows for paginating over many results.
+
+        The `x-chariot-api-key` header is no longer required. The API ignores it.
       operationId: list-unintegrated-grants
       tags:
         - unintegrated_grants
@@ -622,13 +614,6 @@ paths:
         - auth0:
             - "read:grants"
       parameters:
-        - name: x-chariot-api-key
-          in: header
-          description: the `apiKey` of the Connect object
-          schema:
-            type: string
-          required: true
-          example: "live_xJd0lUrvpDkzeGBWZbuI2wbvEdM"
         - name: pageLimit
           in: query
           description: the number of results to return; defaults to 10, max is 100
@@ -1193,7 +1178,7 @@ components:
     Connect:
       type: object
       description: |-
-        A Connect represents an instance of Chariot Connect for a particular Nonprofit. A nonprofit organization will create Connect objects in order to integrate Chariot Connect into their websites or fundraising platforms to start accepting donations directly from Donor Advised Funds. Each Nonprofit can have multiple Connect objects where each one represents a logical separation for how the organization wants to organize their sources of donations. For example, they might have 2 Connect instances, one that they use to integrate Chariot Connect directly on their website and the other that they provide to a 3rd party fundraising platform. On the client side, Chariot Connect is instantiated with the `id` of the Connect object, also called the `cid`. A connect object also contains an `apiKey`. This is useful for nonprofits to provide to fundraising platforms on their behalf to programatically integrate Chariot Connect and access resources and information created from the Connect instance through various Chariot API endpoints. More information on integrating Chariot Connect into a client-side application can be found here: https://givechariot.readme.io
+        A Connect represents an instance of Chariot Connect for a particular Nonprofit. A nonprofit organization will create Connect objects in order to integrate Chariot Connect into their websites or fundraising platforms to start accepting donations directly from Donor Advised Funds. Each Nonprofit can have multiple Connect objects where each one represents a logical separation for how the organization wants to organize their sources of donations. For example, they might have 2 Connect instances, one that they use to integrate Chariot Connect directly on their website and the other that they provide to a 3rd party fundraising platform. On the client side, Chariot Connect is instantiated with the `id` of the Connect object, also called the `cid`. A Connect object also contains an `apiKey`. This is a legacy value that grants no access to the Chariot API. More information on integrating Chariot Connect into a client-side application can be found here: https://givechariot.readme.io
       required:
         - id
         - apiKey
@@ -1211,7 +1196,8 @@ components:
         apiKey:
           type: string
           readOnly: true
-          description: A secure token that can be used to make M2M API calls to read data generated by this object.
+          deprecated: true
+          description: A legacy value that is still returned on the Connect object. It grants no access to the Chariot API.
           example: test_apiTokenABC
         active:
           type: boolean

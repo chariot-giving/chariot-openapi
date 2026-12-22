@@ -1035,7 +1035,7 @@
 								}
 							]
 						},
-						"description": "Get or create a Connect object. Only one Connect object can be created per nonprofit for a given Fundraising Application. If one already exists, this will return a 200 status with the existing object. The returned Connect can be used to integrate the client-side Chariot Connect component using the id property (CID) and also query for data generated from the Chariot Connect instance from the Chariot API using the apiKey property."
+						"description": "Get or create a Connect object. Only one Connect object can be created per nonprofit for a given Fundraising Application. If one already exists, this will return a 200 status with the existing object. The returned Connect can be used to integrate the client-side Chariot Connect component using the id property (CID)."
 					},
 					"response": [
 						{
@@ -1993,11 +1993,6 @@
 						"method": "GET",
 						"header": [
 							{
-								"description": "(Required) the apiKey of the Connect object",
-								"key": "x-chariot-api-key",
-								"value": "<string>"
-							},
-							{
 								"key": "Accept",
 								"value": "application/json"
 							}
@@ -2024,7 +2019,7 @@
 								}
 							]
 						},
-						"description": "List all grants for the provided API Key. This API allows for paginating over many results."
+						"description": "List grants. This API allows for paginating over many results."
 					},
 					"response": [
 						{
@@ -2358,11 +2353,6 @@
 						},
 						"method": "POST",
 						"header": [
-							{
-								"description": "(Required) the apiKey of the Connect object that was used to authorize the grant intent",
-								"key": "x-chariot-api-key",
-								"value": "<string>"
-							},
 							{
 								"key": "Content-Type",
 								"value": "application/json"
@@ -2922,11 +2912,6 @@
 						"method": "GET",
 						"header": [
 							{
-								"description": "(Required) the apiKey of the Connect object that was used to create this grant",
-								"key": "x-chariot-api-key",
-								"value": "<string>"
-							},
-							{
 								"key": "Accept",
 								"value": "application/json"
 							}
@@ -3308,11 +3293,6 @@
 						"method": "GET",
 						"header": [
 							{
-								"description": "(Required) the apiKey of the Connect object",
-								"key": "x-chariot-api-key",
-								"value": "<string>"
-							},
-							{
 								"key": "Accept",
 								"value": "application/json"
 							}
@@ -3339,7 +3319,7 @@
 								}
 							]
 						},
-						"description": "List all unintegrated grants for the provided API Key. This API allows for paginating over many results."
+						"description": "List unintegrated grants. This API allows for paginating over many results."
 					},
 					"response": [
 						{
@@ -3673,11 +3653,6 @@
 						},
 						"method": "GET",
 						"header": [
-							{
-								"description": "(Required) the apiKey of the Connect object that was used to create the unintegrated grant",
-								"key": "x-chariot-api-key",
-								"value": "<string>"
-							},
 							{
 								"key": "Accept",
 								"value": "application/json"
