@@ -103,6 +103,25 @@ redirects:
     destination: "/v2026-04-01/guides/dafpay/integrate-dafpay/api"
     permanent: true
 
+  - source: "/v2026-10-01/api/sources/overview"
+    destination: "/v2026-10-01/api/sources/object"
+    permanent: true
+  - source: "/v2026-10-01/api/deposit-addresses/overview"
+    destination: "/v2026-10-01/api/deposit-addresses/object"
+    permanent: true
+  - source: "/v2026-10-01/api/donations/overview"
+    destination: "/v2026-10-01/api/donations/object"
+    permanent: true
+  - source: "/v2026-10-01/api/deposits/overview"
+    destination: "/v2026-10-01/api/deposits/object"
+    permanent: true
+  - source: "/v2026-10-01/api/lockboxes/overview"
+    destination: "/v2026-10-01/api/lockboxes/object"
+    permanent: true
+  - source: "/v2026-10-01/api/mail-items/overview"
+    destination: "/v2026-10-01/api/mail-items/object"
+    permanent: true
+
 
 logo:
   href: /
