@@ -2102,6 +2102,12 @@ components:
           type: string
           description: A human readable name for the connect, optional.
           example: website
+        apiKey:
+          type: string
+          readOnly: true
+          deprecated: true
+          description: A legacy value that is still returned on the Connect object. It grants no access to the Chariot API.
+          example: test_apiTokenABC
         active:
           type: boolean
           description: |-
