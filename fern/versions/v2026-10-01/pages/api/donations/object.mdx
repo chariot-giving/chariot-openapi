@@ -1,7 +1,10 @@
 ---
 title: "The Donation Object"
-subtitle: "Full schema for the Donation resource."
 ---
+
+A **Donation** is a single gift you've received. Every gift shows up here — whether it came through DAFpay, a connected giving platform, the mail, or was recorded by hand.
+
+A donation can point at the [Source](../sources/object) that sent it, and can roll up into a `deposit` once the funds arrive.
 
 <Aside>
   <EndpointResponseSnippet api="2026-10-01" endpoint="GET /v1/donations/{id}" />
