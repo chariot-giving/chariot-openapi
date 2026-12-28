@@ -5666,7 +5666,6 @@ components:
             created_at: "2026-09-25T14:00:00Z"
         created_at: "2026-09-25T14:00:00Z"
         updated_at: "2026-09-25T18:00:00Z"
-        canceled_at: null
         deleted_at: null
         merged_into_donation_id: null
         payment_status: "RECEIVED_IN_CHARIOT"
@@ -5895,12 +5894,12 @@ components:
         canceled_at:
           type: string
           readOnly: true
+          deprecated: true
           format: date-time
           nullable: true
           description: |-
-            When the donation was canceled. If set, the donor's payment did not
-            complete and the recipient did not receive the gift. Expressed in
-            RFC 3339 format.
+            Deprecated. Use `payment_status`, which is `CANCELED` for a canceled
+            donation.
           example: "2020-01-31T23:59:59Z"
         deleted_at:
           type: string
