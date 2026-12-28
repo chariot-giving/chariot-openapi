@@ -195,53 +195,129 @@ navigation:
             skip-slug: true
             icon: network-wired
             contents:
-              - organizations
-              - programs
+              - organizations:
+                  contents:
+                    - page: The Organization object
+                      slug: object
+                      path: ./pages/api/organizations/object.mdx
+              - programs:
+                  contents:
+                    - page: The Program object
+                      slug: object
+                      path: ./pages/api/programs/object.mdx
               - financialAccounts:
                   title: Financial Accounts
-              - events
+                  contents:
+                    - page: The Financial Account object
+                      slug: object
+                      path: ./pages/api/financial_accounts/object.mdx
+              - events:
+                  contents:
+                    - page: The Event object
+                      slug: object
+                      path: ./pages/api/events/object.mdx
               - eventSubscriptions:
                   title: Event Subscriptions
+                  contents:
+                    - page: The Event Subscription object
+                      slug: object
+                      path: ./pages/api/event_subscriptions/object.mdx
               - files:
                   title: Files
+                  contents:
+                    - page: The File object
+                      slug: object
+                      path: ./pages/api/files/object.mdx
               - fileLinks:
                   title: File Links
               - properties:
                   title: Properties
+                  contents:
+                    - page: The Property object
+                      slug: object
+                      path: ./pages/api/properties/object.mdx
           - section: DAFpay
             skip-slug: true
             icon: box-heart
             contents:
-              - connects
-              - grants
+              - connects:
+                  contents:
+                    - page: The Connect object
+                      slug: object
+                      path: ./pages/api/connects/object.mdx
+              - grants:
+                  contents:
+                    - page: The Grant object
+                      slug: object
+                      path: ./pages/api/grants/object.mdx
               - recurringGrants:
                   title: Recurring Grants
+                  contents:
+                    - page: The Recurring Grant object
+                      slug: object
+                      path: ./pages/api/recurring_grants/object.mdx
               - unintegratedGrants:
                   title: Unintegrated Grants
+                  contents:
+                    - page: The Unintegrated Grant object
+                      slug: object
+                      path: ./pages/api/unintegrated_grants/object.mdx
               - donorAdvisedFunds:
                   title: Donor Advised Funds
+                  contents:
+                    - page: The Donor Advised Fund object
+                      slug: object
+                      path: ./pages/api/dafs/object.mdx
           - section: Donor Accounts
             skip-slug: true
             icon: user-shield
             contents:
               - donorAccounts:
                   title: Donor Accounts
+                  contents:
+                    - page: The Donor Account object
+                      slug: object
+                      path: ./pages/api/donor_accounts/object.mdx
               - authorizationTokens:
                   title: Authorization Tokens
+                  contents:
+                    - page: The Authorization Token object
+                      slug: object
+                      path: ./pages/api/authorization_tokens/object.mdx
               - givingPools:
                   title: Giving Pools
+                  contents:
+                    - page: The Giving Pool object
+                      slug: object
+                      path: ./pages/api/giving_pools/object.mdx
               - grantRequests:
                   title: Grant Requests
+                  contents:
+                    - page: The Grant Request object
+                      slug: object
+                      path: ./pages/api/grant_requests/object.mdx
           - section: Disbursements
             skip-slug: true
             icon: money-check
             contents:
               - inboundTransfers:
                   title: Inbound Transfers
+                  contents:
+                    - page: The Inbound Transfer object
+                      slug: object
+                      path: ./pages/api/inbound_transfers/object.mdx
               - disbursements:
                   title: Disbursements
+                  contents:
+                    - page: The Disbursement object
+                      slug: object
+                      path: ./pages/api/disbursements/object.mdx
               - verificationRequests:
                   title: Verification Requests
+                  contents:
+                    - page: The Verification Request object
+                      slug: object
+                      path: ./pages/api/verification_requests/object.mdx
               - nonprofitAddresses:
                   title: Nonprofit Addresses
               - nonprofitContacts:
