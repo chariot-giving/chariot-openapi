@@ -5645,7 +5645,7 @@ components:
           metadata:
             campaign_id: "spring-appeal"
         settlement:
-          destination: "chariot"
+          type: "chariot_deposit"
           received_at: "2026-09-25T14:00:00Z"
           settled_at: "2026-09-25T18:00:00Z"
           deposit_id: "deposit_01j8rs605a4gctmbm58d87mvsj"
@@ -6295,20 +6295,20 @@ components:
       type: object
       description: How the funds moved from the donor to the recipient.
       required:
-        - destination
+        - type
         - received_at
       properties:
-        destination:
+        type:
           type: string
           description: |-
             Whether the funds were deposited into your Chariot Deposit Account or settled outside Chariot.
 
-            - `chariot` — the funds were deposited into your Chariot Deposit Account. `deposit_id` and `settled_at` apply.
-            - `outside_chariot` — the funds were deposited into another account, rather than your Chariot Deposit Account.
+            - `chariot_deposit` — the funds were deposited into your Chariot Deposit Account. `deposit_id` and `settled_at` apply.
+            - `external` — the funds were deposited into another account, rather than your Chariot Deposit Account.
           enum:
-            - chariot
-            - outside_chariot
-          example: chariot
+            - chariot_deposit
+            - external
+          example: chariot_deposit
         received_at:
           type: string
           readOnly: true
@@ -6323,13 +6323,13 @@ components:
           format: date-time
           description: |-
             When the funds became available in the recipient's Chariot account.
-            Only set when `destination` is `chariot`. Expressed in RFC 3339 format.
+            Only set when `type` is `chariot_deposit`. Expressed in RFC 3339 format.
           example: "2020-01-31T23:59:59Z"
         deposit_id:
           type: string
           description: |-
             The identifier of the deposit that carried the funds. Only set when
-            `destination` is `chariot`.
+            `type` is `chariot_deposit`.
           example: deposit_01kewb5vgsryzaajza5ynr06kz
         check_number:
           type: string
