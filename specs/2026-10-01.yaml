@@ -5618,8 +5618,6 @@ components:
         donation_type: "daf"
         frequency: "one_time"
         effective_date: "2026-09-24T00:00:00Z"
-        created_by:
-          name: "Chariot Data Sync"
         purpose: "Where needed most"
         note: "Please dedicate in memory of grandma"
         attribution:
@@ -5782,11 +5780,6 @@ components:
             The entity responsible for issuing a grant or payment to a recipient.
           allOf:
             - $ref: "#/components/schemas/Grantor"
-        created_by:
-          readOnly: true
-          description: Who created the donation.
-          allOf:
-            - $ref: "#/components/schemas/DonationCreator"
         external_distribution_id:
           type: string
           description: |-
@@ -5993,14 +5986,6 @@ components:
           type: string
           description: The recipient's address, as a single line.
           example: "123 Main St., San Francisco, CA 94105"
-    DonationCreator:
-      type: object
-      description: Who created a donation.
-      properties:
-        name:
-          type: string
-          description: The name of the person, integration, or application that created the donation.
-          example: "Jane Rivera"
     File:
       type: object
       description: |-
