@@ -340,9 +340,9 @@ Each event includes an `organization_id` identifying the nonprofit that generate
 You only need to create each subscription once, using your application's own access token.
 
 <Note>
-  Request `events:read` when a nonprofit installs your application. Request
-  `event_subscriptions:write` with your application's own access token, as shown
-  below. It isn't available through delegated access.
+  Include `events:read` in the app install authorization request. Request
+  `event_subscriptions:write` only when obtaining your application's own access
+  token. Requesting it through delegated access returns `invalid_scope`.
 </Note>
 
 ### Step 1: Get an Application Access Token
