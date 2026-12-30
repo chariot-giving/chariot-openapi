@@ -70,6 +70,7 @@ Scopes typically take the form `resource:action`, where `action` is `read` or `w
 | Financial accounts           | `financial_accounts:read`    |                                       |
 | Event subscriptions          | `event_subscriptions:read`   | `event_subscriptions:write`           |
 | Events                       | `events:read`                |                                       |
+| Organizations                | `organizations:read`         |                                       |
 
 ### Other Scopes
 
@@ -339,9 +340,9 @@ Each event includes an `organization_id` identifying the nonprofit that generate
 You only need to create each subscription once, using your application's own access token.
 
 <Note>
-  The `event_subscriptions:write` scope is not available through delegated
-  access. Requesting it through a delegated authorization returns an
-  `invalid_scope` error.
+  Include `events:read` in the app install authorization request. Request
+  `event_subscriptions:write` only when obtaining your application's own access
+  token. Requesting it through delegated access returns `invalid_scope`.
 </Note>
 
 ### Step 1: Get an Application Access Token
