@@ -5617,6 +5617,7 @@ components:
         currency: "USD"
         donation_type: "daf"
         frequency: "one_time"
+        donation_date: "2026-09-24T00:00:00Z"
         effective_date: "2026-09-24T00:00:00Z"
         purpose: "Where needed most"
         note: "Please dedicate in memory of grandma"
@@ -5769,11 +5770,19 @@ components:
             - recurring
             - unknown
           example: "one_time"
-        effective_date:
+        donation_date:
           type: string
           format: date-time
           description: |-
-            The date of the donation, as reported by the source. Expressed in RFC 3339 format.
+            The best date we have for when the donation was made. It can update when we get
+            better data from the source. Expressed in RFC 3339 format.
+          example: "2026-09-25T00:00:00Z"
+        effective_date:
+          type: string
+          deprecated: true
+          format: date-time
+          description: |-
+            Deprecated. Use `donation_date`, which has the same value.
           example: "2026-09-25T00:00:00Z"
         grantor:
           description: |-
@@ -9557,7 +9566,7 @@ components:
                 description: |-
                   Field paths to null (dot notation, e.g. `note`, `attribution.primary_donor.email`).
                   Unknown paths are rejected. So are `amount_gross`, `amount_fee`, `currency`,
-                  and `effective_date`, which have no empty representation.
+                  `donation_date`, and `effective_date`, which have no empty representation.
                 items:
                   type: string
                 example:
@@ -9642,11 +9651,18 @@ components:
                   - recurring
                   - unknown
                 example: "one_time"
-              effective_date:
+              donation_date:
                 type: string
                 format: date-time
                 description: |-
-                  The date of the donation, as reported by the source. Expressed in RFC 3339 format.
+                  The best date you have for when the donation was made. Expressed in RFC 3339 format.
+                example: "2026-01-15T00:00:00Z"
+              effective_date:
+                type: string
+                deprecated: true
+                format: date-time
+                description: |-
+                  Deprecated. Use `donation_date`. If you send both, they must have the same value.
                 example: "2026-01-15T00:00:00Z"
               grantor:
                 description: The entity responsible for issuing a grant or payment to a recipient.
@@ -9824,12 +9840,19 @@ components:
                   - recurring
                   - unknown
                 example: "one_time"
-              effective_date:
+              donation_date:
                 type: string
                 format: date-time
                 description: |-
-                  The date of the donation, as reported by the source. Defaults to the current date.
+                  The best date you have for when the donation was made. Defaults to the current date.
                   Expressed in RFC 3339 format.
+                example: "2026-01-15T00:00:00Z"
+              effective_date:
+                type: string
+                deprecated: true
+                format: date-time
+                description: |-
+                  Deprecated. Use `donation_date`. If you send both, they must have the same value.
                 example: "2026-01-15T00:00:00Z"
               grantor:
                 description: The entity responsible for issuing a grant or payment to a recipient.
@@ -9915,7 +9938,7 @@ components:
                   - $ref: "#/components/schemas/DonationSettlementInput"
             example:
               source_id: "source_01m12tn300eh20gdqscje7s5jw"
-              effective_date: "2026-01-15T00:00:00Z"
+              donation_date: "2026-01-15T00:00:00Z"
               amount_gross: 10000
               currency: "USD"
               purpose: "General Operating Support"
