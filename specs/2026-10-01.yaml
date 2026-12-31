@@ -9566,7 +9566,7 @@ components:
                 description: |-
                   Field paths to null (dot notation, e.g. `note`, `attribution.primary_donor.email`).
                   Unknown paths are rejected. So are `amount_gross`, `amount_fee`, `currency`,
-                  `donation_date`, and `effective_date`, which have no empty representation.
+                  and `donation_date`, which have no empty representation.
                 items:
                   type: string
                 example:
@@ -9656,13 +9656,6 @@ components:
                 format: date-time
                 description: |-
                   The best date you have for when the donation was made. Expressed in RFC 3339 format.
-                example: "2026-01-15T00:00:00Z"
-              effective_date:
-                type: string
-                deprecated: true
-                format: date-time
-                description: |-
-                  Deprecated. Use `donation_date`. If you send both, they must have the same value.
                 example: "2026-01-15T00:00:00Z"
               grantor:
                 description: The entity responsible for issuing a grant or payment to a recipient.
@@ -9846,13 +9839,6 @@ components:
                 description: |-
                   The best date you have for when the donation was made. Defaults to the current date.
                   Expressed in RFC 3339 format.
-                example: "2026-01-15T00:00:00Z"
-              effective_date:
-                type: string
-                deprecated: true
-                format: date-time
-                description: |-
-                  Deprecated. Use `donation_date`. If you send both, they must have the same value.
                 example: "2026-01-15T00:00:00Z"
               grantor:
                 description: The entity responsible for issuing a grant or payment to a recipient.
