@@ -302,14 +302,14 @@ components:
       type: oauth2
       description: >-
         OAuth 2.0 Bearer token. The FDX API is read-only and requires the
-        read_only scope. See the Authentication page for token exchange
+        bank_accounts:read scope. See the Authentication page for token exchange
         details.
       flows:
         authorizationCode:
           authorizationUrl: https://dashboard.givechariot.com/oauth/authorize
           tokenUrl: https://api.givechariot.com/auth/oauth/token
           scopes:
-            "read_only": Read access to the nonprofit's data across the Chariot API
+            "bank_accounts:read": Read access to the bank accounts the nonprofit selects
 
   parameters:
     AccountId:
